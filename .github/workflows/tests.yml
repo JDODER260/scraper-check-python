@@ -1,8 +1,15 @@
 name: Tests
 
-# Only when somebody presses "Run workflow". The tests are run on the maker's own computer before anything is pushed.
+# Everything here is done in under a minute. Keep it so.
 on:
+  push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -10,6 +17,7 @@ permissions:
 jobs:
   test:
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 2
     strategy:
       fail-fast: false
       matrix:
@@ -18,7 +26,6 @@ jobs:
         include:
           - {os: ubuntu-24.04, python: "3.9"}     # it isn't on the newest machines
           - {os: windows-latest, python: "3.14"}
-          - {os: macos-latest, python: "3.14"}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -28,6 +35,7 @@ jobs:
 
   look:
     runs-on: ubuntu-latest
+    timeout-minutes: 2
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

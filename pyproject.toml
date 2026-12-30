@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "scraper-check"
+dynamic = ["version"]
+description = "An \"Are you human?\" page for visitors who look like scrapers and AI crawlers, and only for them. For any WSGI or ASGI site."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "DISCLAIMER.md"]
+authors = [{ name = "JDODER260" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["scraper", "bot", "ai crawler", "turnstile", "hcaptcha", "captcha", "wsgi", "asgi", "middleware"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Internet :: WWW/HTTP :: WSGI :: Middleware",
+    "Topic :: Security",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+redis = ["redis>=4"]
+
+[project.scripts]
+scraper-check = "scraper_check_core.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/JDODER260/scraper-check-python"
+Changelog = "https://github.com/JDODER260/scraper-check-python/blob/main/CHANGELOG.md"
+"For Django" = "https://github.com/JDODER260/django-scraper-check"
+"For Flask" = "https://github.com/JDODER260/flask-scraper-check"
+
+[dependency-groups]
+dev = ["ruff", "mypy", "redis>=4", "fakeredis"]
+
+[tool.hatch.version]
+path = "scraper_check_core/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["scraper_check_core"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["scraper_check_core", "tests", "example", "README.md", "CHANGELOG.md", "LICENSE", "DISCLAIMER.md", "SECURITY.md", "CONTRIBUTING.md"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "BLE", "SIM", "RET", "C4"]
+ignore = ["UP006", "UP007", "UP035", "UP037", "UP045", "S310"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "SIM117", "E501"]
+"example/*" = ["S"]
+
+[tool.mypy]
+strict = true
+warn_return_any = false
+files = ["scraper_check_core"]

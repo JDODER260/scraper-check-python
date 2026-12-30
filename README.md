@@ -10,6 +10,7 @@ everybody gets the check instead, so a real person behind a VPN can go on.
 | | |
 | --- | --- |
 | Flask | [flask-scraper-check](https://github.com/JDODER260/flask-scraper-check) |
+| FastAPI, Starlette | [fastapi-scraper-check](https://github.com/JDODER260/fastapi-scraper-check) |
 | Django | [django-scraper-check](https://github.com/JDODER260/django-scraper-check), which also learns from your own visits |
 | Anything else that speaks WSGI or ASGI | this one, as below |
 
